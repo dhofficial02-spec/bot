@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BOT ALL FITURE BY DIL</title>
+<style>
+body {font-family: Arial, sans-serif; background:#111; color:#eee; text-align:center; padding:20px;}
+.hidden {display:none;}
+.menu {margin-top:20px;}
+button {margin:5px; padding:10px 20px; border:none; border-radius:8px; background:#4CAF50; color:white; cursor:pointer;}
+button:hover {background:#45a049;}
+input {padding:8px; border-radius:5px; border:none; margin-top:10px; text-align:center;}
+.output {margin-top:15px; padding:10px; background:#222; border-radius:8px;}
+h1 {color:#0ff;}
+</style>
+</head>
+<body>
+
+<!-- Halaman Awal -->
+<div id="awal">
+  <p>KETIK PESAN UNTUK MEMBUKA HALAMAN UTAMA</p>
+  <input type="text" id="awalInput" placeholder="Ketik disini...">
+  <button onclick="cekAwal()">KIRIM</button>
+</div>
+
+<!-- Halaman Utama -->
+<div id="utama" class="hidden">
+  <h1>BOT ALL FITURE BY DIL</h1>
+  <div class="menu">
+    <button onclick="menuCrash()">CRASH</button>
+    <button onclick="showOutput('FITUR DELAY BELUM AKTIF 🚀')">DELAY</button>
+    <button onclick="showOutput('FITUR STICKER BELUM AKTIF 📦')">STICKER</button>
+    <button onclick="bukaPanel()">CRATE PANEL</button>
+    <button onclick="bukaBotGanas()">CRATE BOT GANAS</button>
+    <button onclick="cheatAllGame()">CHEAT ALL GAME</button>
+  </div>
+  <div id="output" class="output hidden"></div>
+</div>
+
+<!-- Crate Panel -->
+<div id="panel" class="hidden">
+  <h1>CRATE PANEL</h1>
+  <button onclick="showOutput('CRATE 1GB BELUM AKTIF ⚡')">CRATE 1GB</button>
+  <button onclick="showOutput('CRATE 2GB BELUM AKTIF ⚡')">CRATE 2GB</button>
+  <button onclick="showOutput('CRATE 5GB BELUM AKTIF ⚡')">CRATE 5GB</button>
+  <br><br>
+  <button onclick="kembaliKeUtama()">KEMBALI</button>
+</div>
+
+<!-- Crate Bot Ganas -->
+<div id="ganas" class="hidden">
+  <h1>CRATE BOT GANAS</h1>
+  <button onclick="menuLagHP()">LAG HP</button>
+  <button onclick="showOutput('FITUR REBOOT HP BELUM AKTIF 🔄')">REBOOT HP</button>
+  <br><br>
+  <button onclick="kembaliKeUtama()">KEMBALI</button>
+</div>
+
+<!-- Cheat All Game (Halaman 6) -->
+<div id="cheatAllGamePage" class="hidden">
+  <h1>PILIH GAME YANG MAU DI CHEAT</h1>
+  <div class="menu">
+    <button onclick="bukaHalamanGame('FREE FIRE')">FREE FIRE</button>
+    <button onclick="showOutput('FREE FIRE MAX BELUM ADA CHEAT ⚡')">FREE FIRE MAX ⚡</button>
+    <button onclick="showOutput('MOBILELEGENDS BELUM ADA CHEAT ⚡')">MOBILELEGENDS ⚡</button>
+    <button onclick="showOutput('BS BELUM ADA CHEAT ⚡')">BS ⚡</button>
+  </div>
+  <br>
+  <button onclick="kembaliKeUtama()">KEMBALI</button>
+</div>
+
+<!-- Halaman 7 - Free Fire dengan background bintang -->
+<div id="halaman7" class="hidden" style="background: #111 url('data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;20&quot; height=&quot;20&quot;><circle cx=&quot;2&quot; cy=&quot;2&quot; r=&quot;1&quot; fill=&quot;white&quot;/></svg>') repeat;">
+  <h1>NIH CHEAT NYA DI BAWAH</h1>
+  <div class="menu" style="margin-top:20px; display:flex; flex-direction:column; gap:10px; align-items:center;">
+    <button onclick="toggleFeature(this)">AIMBOT50% : OFF</button>
+    <button onclick="toggleFeature(this)">AIMSILENT : OFF</button>
+    <button onclick="toggleFeature(this)">BODY HS : OFF</button>
+    <button onclick="toggleFeature(this)">AUTO AIM : OFF</button>
+    <button onclick="toggleFeature(this)">REGEDIT : OFF</button>
+  </div>
+  <br>
+  <button onclick="kembaliKeCheatAllGame()">KEMBALI</button>
+</div>
+
+<!-- Input Crash -->
+<div id="crashBox" class="hidden">
+  <h2>INSTRUKSI</h2>
+  <p>MASUKKAN TARGET WA DENGAN FORMAT <b>62***********</b> (WAJIB 12 ANGKA)</p>
+  <input type="text" id="nomorTargetCrash" placeholder="62***********">
+  <br>
+  <button onclick="prosesCrash()">KIRIM</button>
+  <div id="crashOutput" class="output hidden"></div>
+  <br>
+  <button onclick="kembaliKeUtama()">KEMBALI</button>
+</div>
+
+<!-- Input Lag HP -->
+<div id="laghpBox" class="hidden">
+  <h2>INSTRUKSI</h2>
+  <p>MASUKKAN TARGET WA UNTUK LAG HP<br>FORMAT <b>62***********</b> (WAJIB 12 ANGKA)</p>
+  <input type="text" id="nomorTargetLag" placeholder="62***********">
+  <br>
+  <button onclick="prosesLag()">KIRIM</button>
+  <div id="lagOutput" class="output hidden"></div>
+  <br>
+  <button onclick="kembaliKeGanas()">KEMBALI</button>
+</div>
+
+<script>
+// Sembunyikan semua halaman
+function sembunyikanSemua(){
+  const ids=['awal','utama','panel','ganas','cheatAllGamePage','halaman7','crashBox','laghpBox'];
+  ids.forEach(id=>document.getElementById(id).classList.add('hidden'));
+}
+
+// Halaman Awal
+function cekAwal(){
+  let val=document.getElementById("awalInput").value.trim();
+  if(val==="PESAN"){
+    sembunyikanSemua();
+    document.getElementById("utama").classList.remove("hidden");
+  } else {
+    alert("KETIK 'PESAN' (HURUF BESAR) UNTUK MEMBUKA MENU!");
+  }
+}
+
+// Output sederhana
+function showOutput(msg){
+  let out=document.getElementById("output");
+  out.innerText=msg;
+  out.classList.remove("hidden");
+}
+
+// CRASH
+function menuCrash(){ sembunyikanSemua(); document.getElementById("crashBox").classList.remove("hidden"); }
+function prosesCrash(){
+  let nomor=document.getElementById("nomorTargetCrash").value.trim();
+  let out=document.getElementById("crashOutput");
+  out.classList.remove("hidden");
+  if(/^\d{12}$/.test(nomor)){
+    out.innerText="SEDANG PROSES CRASH JANGAN SPAM YA👻👿👻";
+  } else {
+    out.innerText="NOMOR TIDAK VALID, SILAHKAN ULANGI";
+  }
+}
+
+// LAG HP
+function menuLagHP(){ sembunyikanSemua(); document.getElementById("laghpBox").classList.remove("hidden"); }
+function prosesLag(){
+  let nomor=document.getElementById("nomorTargetLag").value.trim();
+  let out=document.getElementById("lagOutput");
+  out.classList.remove("hidden");
+  if(/^\d{12}$/.test(nomor)){
+    out.innerText="SEDANG PROSES CRASH JANGAN SPAM YA👻👿👻";
+  } else {
+    out.innerText="NOMOR TIDAK VALID, SILAHKAN ULANGI";
+  }
+}
+
+// Halaman lain
+function bukaPanel(){ sembunyikanSemua(); document.getElementById("panel").classList.remove("hidden"); }
+function bukaBotGanas(){ sembunyikanSemua(); document.getElementById("ganas").classList.remove("hidden"); }
+function cheatAllGame(){ sembunyikanSemua(); document.getElementById("cheatAllGamePage").classList.remove('hidden'); }
+function bukaHalamanGame(game){ 
+  if(game==="FREE FIRE"){
+    sembunyikanSemua(); 
+    document.getElementById("halaman7").classList.remove("hidden");
+  } else {
+    showOutput(game+" BELUM ADA CHEAT ⚡");
+  }
+}
+
+// Toggle cheat
+function toggleFeature(btn){
+  if(btn.innerText.endsWith("OFF")) btn.innerText=btn.innerText.replace("OFF","ON");
+  else btn.innerText=btn.innerText.replace("ON","OFF");
+}
+
+// Kembali
+function kembaliKeUtama(){ sembunyikanSemua(); document.getElementById("utama").classList.remove("hidden"); }
+function kembaliKeGanas(){ sembunyikanSemua(); document.getElementById("ganas").classList.remove("hidden"); }
+function kembaliKeCheatAllGame(){ sembunyikanSemua(); document.getElementById("cheatAllGamePage").classList.remove("hidden"); }
+
+</script>
+</body>
+</html>
